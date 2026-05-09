@@ -1,0 +1,23 @@
+/alumcalificaciones/api/alumnos
+
+{
+  "matricula": "4538985",
+  "nombres": "ALEJANDRO ",
+  "apellidoPaterno": "MORALES",
+  "apellidoMaterno": "TEOFILO",
+  "curp": "JIGA34f4587JI",
+  "grado": 8,
+  "grupo": "C"
+}
+
+/alumcalificaciones/api/alumnos/calificacion
+
+{
+  "matricula": "4538985",
+  "materiaCal": {
+    "espanol": 9,
+    "matematicas": 9,
+    "historia": 6,
+    "ingles": 10
+  }
+}

@@ -1,0 +1,66 @@
+
+    /*************************************************
+      UPSERT CALIFICACION
+    *************************************************/
+SET SERVEROUTPUT ON;
+
+DECLARE
+  PA_ID_ALUMNO NUMBER;
+  PA_ID_MATERIA NUMBER;
+  V_CALIFICACION NUMBER;
+  PA_ES_NUEVO NUMBER;
+  PA_CODE NUMBER;
+  PA_MSG VARCHAR2(200);
+
+BEGIN
+  PA_ID_ALUMNO := 8;
+  PA_ID_MATERIA := 1;
+  V_CALIFICACION := 9;
+
+  PA_CALIFICACION.SP_UPSERT_CALIFICACION(
+    PA_ID_ALUMNO   => PA_ID_ALUMNO,
+    PA_ID_MATERIA  => PA_ID_MATERIA,
+    PA_CALIFICACION => V_CALIFICACION,
+    PA_ES_NUEVO    => PA_ES_NUEVO,
+    PA_CODE        => PA_CODE,
+    PA_MSG         => PA_MSG
+  );
+
+  DBMS_OUTPUT.PUT_LINE('PA_ES_NUEVO = ' || PA_ES_NUEVO);
+
+  DBMS_OUTPUT.PUT_LINE('PA_CODE = ' || PA_CODE);
+
+  DBMS_OUTPUT.PUT_LINE('PA_MSG = ' || PA_MSG);
+
+END;
+/
+
+
+
+    /*************************************************
+      CALCULAR PROMEDIO
+    *************************************************/
+SET SERVEROUTPUT ON;
+DECLARE
+  PA_ID_ALUMNO NUMBER;
+  PA_PROMEDIO NUMBER;
+  PA_CODE NUMBER;
+  PA_MSG VARCHAR2(200);
+BEGIN
+  PA_ID_ALUMNO := 21;
+
+  PA_CALIFICACION.SP_CALCULAR_PROMEDIO(
+    PA_ID_ALUMNO => PA_ID_ALUMNO,
+    PA_PROMEDIO => PA_PROMEDIO,
+    PA_CODE => PA_CODE,
+    PA_MSG => PA_MSG
+  );
+
+DBMS_OUTPUT.PUT_LINE('PA_PROMEDIO = ' || PA_PROMEDIO);
+ 
+DBMS_OUTPUT.PUT_LINE('PA_CODE = ' || PA_CODE);
+
+DBMS_OUTPUT.PUT_LINE('PA_MSG = ' || PA_MSG);
+
+END;
+
